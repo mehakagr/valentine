@@ -1,0 +1,86 @@
+:root {
+    --primary-pink: #ff85a2;
+    --secondary-pink: #fbb1bd;
+    --dark-pink: #ff4d6d;
+}
+
+body {
+    background: linear-gradient(135deg, #ffe5ec 0%, #ffb3c1 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    text-align: center;
+    z-index: 10;
+    width: 90vw;
+    max-width: 500px;
+    /* Instead of clipping, we use a background that won't cut content */
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="rgba(255, 255, 255, 0.95)"><path d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186.1 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    padding: 100px 40px; /* Large padding keeps content in the fat part of the heart */
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+h1 {
+    color: var(--dark-pink);
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    margin-top: -20px;
+}
+
+.gif-container img, .success-gif {
+    width: 180px;
+    max-width: 40vw;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding-bottom: 20px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#yesBtn { background-color: var(--dark-pink); color: white; }
+#noBtn { background-color: var(--secondary-pink); color: white; }
+
+.heart {
+    position: absolute;
+    animation: float 5s linear forwards;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+}
+
+.hidden { display: none; }
+.date-text { color: var(--dark-pink); font-size: 1.5rem; font-weight: bold; }
